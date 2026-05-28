@@ -1,0 +1,675 @@
+{
+  "_comment": "English translation file for the Events & Economy Discord Bot",
+
+  "common": {
+    "errors": {
+      "no_permission": "❌ You don't have permission to use this command.",
+      "generic": "An error occurred while processing your request.",
+      "interaction_expired": "⚠️ This interaction has expired, but you can still use the buttons. If the issue persists, use the commands directly.",
+      "generic_db": "An error occurred while processing the command. Please try again later.",
+      "db_timeout": "The database is taking too long to respond. Please try again."
+    },
+    "embeds": {
+      "footer_by": "Requested by {0}"
+    },
+    "no_channel": "❌ Could not find the event channel.",
+    "no_command": "❌ Could not find the event command.",
+    "event_created_btn": "✅ Event successfully created in the event channel.",
+    "event_create_error": "❌ An error occurred while creating the event. Please try again.",
+    "expired_use_command": "⚠️ The interaction has expired. Use the `/event` command to create a new event."
+  },
+
+  "system": {
+    "info_embed": {
+      "title": "📅 Event System - User Guide",
+      "description": "**Welcome to the event management system!** 🎉\n\nThis system allows you to create events to organize participants and manage earnings automatically.",
+      "field_participation_name": "👥 Participation",
+      "field_participation_value": "✅ **Sign Up:** Confirm your participation in the event\n❌ **Cancel:** Withdraw your participation if you change your mind\n🔒 **Close:** Only for creators with permissions",
+      "field_money_name": "💰 Money Management",
+      "field_money_value": "💸 **Set Amount:** Set the total amount\n📊 **Set %:** Configure distribution percentages\n✅ **Confirm Split:** Distribute money automatically",
+      "field_perms_name": "🔐 Required Permissions",
+      "field_perms_value": "• **Create/Close Events:** Specific roles required\n• **Manage Money:** Admins only\n• **Participate:** All users can participate",
+      "button_label": "Create Event",
+      "footer": "Event System"
+    },
+    "unauthorized": {
+      "title": "🚫 Unauthorized Server",
+      "description": "This bot is configured to work only on a specific server.",
+      "field_help_name": "💡 Want a similar tool?",
+      "field_help_value": "Contact **MrLonjas** to get your own customized version of this bot.",
+      "field_invite_name": "🔗 Join the Discord",
+      "field_invite_value": "[Click here to join](https://discord.gg/wZwWNDPMqx)",
+      "footer": "Event Bot by MrLonjas"
+    },
+    "cleanup": {
+      "completed": "🧹 Cleanup complete. Messages checked: {0}, Old found: {1}"
+    }
+  },
+
+  "event": {
+    "command": {
+      "name": "event",
+      "description": "Disabled command, use the create event button in the main menu."
+    },
+    "create": {
+      "embed_title": "# {0}",
+      "field_creator_name": "👤 Creator:",
+      "field_creator_value": "<@{0}>",
+      "field_participants_name": "✅ Participants",
+      "field_participants_empty": "None yet",
+      "footer": "Confirm your attendance using the buttons"
+    },
+    "buttons": {
+      "join": "Sign Up",
+      "leave": "Cancel Participation",
+      "close": "Close Event",
+      "set_money": "Set Money",
+      "set_percentages": "Set %",
+      "confirm_split": "Confirm Split"
+    },
+    "modals": {
+      "create_title": "Create New Event",
+      "create_label": "Event Name",
+      "create_placeholder": "Give a name to the event you want to create...",
+      "money_title": "Set Money Amount",
+      "money_label": "Money amount",
+      "money_placeholder": "Example: 1000000",
+      "percentages_title": "Set Percentages",
+      "vendor_label": "Vendor percentage (%)",
+      "vendor_placeholder": "Example: 10 (leave empty for 0%)",
+      "guild_label": "Guild percentage (%)",
+      "guild_placeholder": "Example: 5 (leave empty for 0%)"
+    },
+    "responses": {
+      "joined": "✅ You have successfully signed up for the event.",
+      "already_joined": "You are already signed up for this event.",
+      "left": "❌ You have cancelled your participation in the event.",
+      "not_joined": "You are not signed up for this event.",
+      "close_started": "🔒 Closing event...",
+      "closed": "✅ Event closed successfully. Channel created: {0}",
+      "modal_invalid": "This event is no longer active.",
+      "modal_closed": "✅ Event closed successfully. Channel created: {0}",
+      "modal_error": "An error occurred while processing the event name."
+    },
+    "split": {
+      "embed_title": "# 💰 Split - {0}",
+      "field_total_name": "💸 Total Amount",
+      "total_not_defined": "Not defined",
+      "field_members_name": "👥 Members",
+      "members_none": "None",
+      "field_vendor_name": "🏪 Vendor",
+      "vendor_not_linked": "Not linked",
+      "field_vendor_pct_name": "📊 % Vendor",
+      "field_guild_pct_name": "🏛️ % Guild",
+      "money_set": "✅ Money amount set: {0} 💰",
+      "pct_set": "✅ Percentages set:\n🏪 Vendor: {0}%\n🏛️ Guild: {1}%\n👥 Members: {2}%",
+      "vendor_amount": "{0} 💰 ({1}%)",
+      "guild_amount": "{0} 💰 ({1}%)",
+      "guild_amount_residue": "{0} 💰 ({1}% + {2} residue)",
+      "result_title": "✅ Split - {0}",
+      "result_desc": "**Total Money:** {0} 💰",
+      "field_vendor_result_name": "🏪 Vendor",
+      "field_guild_result_name": "🏛️ Guild",
+      "field_added_name": "💰 Added to:",
+      "member_result_line": "<@{0}> → {1} 💰 - {2}%",
+      "summary_title": "📊 Split Summary",
+      "summary_success": "🎉 **Split completed successfully!**\n\n👥 **Participants:** {0}\n📊 **Total distributed:** {1} 💰\n{2}{3}",
+      "summary_errors": "⚠️ **Split completed with some errors**\n\n✅ Successful: {0}/{1}\n❌ Errors: {2}/{3}\n\nPlease check the errors and contact the administrator if necessary.",
+      "vendor_summary": "🏪 **Vendor:** {0} 💰 ({1}%)\n",
+      "guild_summary_plain": "🏛️ **Guild:** {0} 💰 ({1}%)\n",
+      "guild_summary_residue": "🏛️ **Guild:** {0} 💰 ({1}% + {2} residue)\n",
+      "error_title": "❌ Split Error",
+      "error_desc": "An error occurred while processing the earnings split."
+    },
+    "errors": {
+      "not_found": "❌ Could not find the event. It may have been deleted.",
+      "no_data": "This event's data is not available.",
+      "no_participants": "There are no participants in the event to close.",
+      "only_creator": "Only the event creator can close it.",
+      "no_money_defined": "You must set the money amount before confirming the split.",
+      "invalid_money": "Please enter a valid amount of money.",
+      "invalid_percentages": "Percentages must be valid numbers greater than or equal to 0.",
+      "pct_sum_exceed": "The sum of percentages cannot exceed 100%. Current: Vendor {0}% + Guild {1}% = {2}%",
+      "recover_failed": "Could not recover event data.",
+      "split_error": "An error occurred while processing the earnings split.",
+      "event_active_not_found": "This event is no longer active."
+    },
+    "logs": {
+      "split_processed": "📋 Event \"{0}\" processed: {1}"
+    }
+  },
+
+  "addmoney": {
+    "name": "addmoney",
+    "description": "Adds Silver to a user",
+    "option_user": "user",
+    "option_user_desc": "The user to add silver to",
+    "option_amount": "amount",
+    "option_amount_desc": "Amount of Silver to add",
+    "success_title": "💰 Silver Added",
+    "success_desc": "{0} Silver has been added to {1}",
+    "field_balance": "Current Balance",
+    "balance_value": "{0} Silver"
+  },
+
+  "removemoney": {
+    "name": "removemoney",
+    "description": "Removes a specific amount of Silver from a user",
+    "option_user": "user",
+    "option_user_desc": "The user to remove Silver from",
+    "option_amount": "amount",
+    "option_amount_desc": "Amount of Silver to remove (omit to set balance to 0)",
+    "success_title": "💰 Silver Removed",
+    "success_desc_amount": "{0} Silver has been removed from {1}",
+    "success_desc_zero": "{0}'s balance has been set to 0 Silver",
+    "field_prev": "Previous Balance",
+    "field_prev_value": "{0} Silver",
+    "field_curr": "Current Balance",
+    "field_curr_value": "{0} Silver",
+    "error_insufficient": "Cannot remove more Silver than the user has. Current balance: {0}."
+  },
+
+  "bal": {
+    "name": "bal",
+    "description": "Shows a user's Silver",
+    "option_user": "user",
+    "option_user_desc": "The user to check Silver for",
+    "title": "💰 User Balance",
+    "description": "Balance of {0}",
+    "field_balance": "Current Balance",
+    "balance_value": "{0} Silver"
+  },
+
+  "top_silver": {
+    "name": "top-silver",
+    "description": "Shows total pending Silver",
+    "title": "💰 Current Balances",
+    "no_data": "No balances registered",
+    "field_total": "Total Pending",
+    "total_value": "{0} Silver",
+    "field_users": "Users with Balance",
+    "line": "{0}. {1}: {2} Silver",
+    "unknown_user": "Unknown User"
+  },
+
+  "addmoney_rol": {
+    "name": "addmoney-rol",
+    "description": "Adds Silver to all users with a specific role",
+    "option_role": "role",
+    "option_role_desc": "The role to add balance to",
+    "option_amount": "amount",
+    "option_amount_desc": "Amount of Silver to add",
+    "no_members_title": "🚫 No Members",
+    "no_members_desc": "There are no members with the role {0}.",
+    "success_title": "💸 Balance Updated",
+    "success_desc": "{0} Silver has been added to the following members:",
+    "field_members": "Members"
+  },
+
+  "removemoney_rol": {
+    "name": "removemoney-rol",
+    "description": "Removes Silver from all users with a specific role",
+    "option_role": "role",
+    "option_role_desc": "The role to remove balance from",
+    "option_amount": "amount",
+    "option_amount_desc": "Amount of Silver to remove (omit to set balance to 0)",
+    "no_members_title": "🚫 No Members",
+    "no_members_desc": "There are no members with the role {0}.",
+    "zero_title": "💰 Balance Reset",
+    "zero_desc": "Balance has been set to 0 Silver for members with the role {0}:",
+    "amount_title": "💸 Balance Updated",
+    "amount_desc": "{0} Silver has been removed from members with the role {1}:",
+    "field_updated": "✅ Updated Members ({0})",
+    "field_errors": "❌ Members with Errors ({0})",
+    "no_result": "Could not update any members.",
+    "insufficient": "{0} (Insufficient balance: {1})",
+    "db_error": "{0} (Database error)",
+    "line_zero": "{0}: {1} → 0",
+    "line_amount": "{0}: {1} → {2}",
+    "and_more": "... and {0} more"
+  },
+
+  "add_guild_balance": {
+    "name": "add-guild-balance",
+    "description": "Adds money to the guild balance",
+    "option_amount": "amount",
+    "option_amount_desc": "Amount of money to add",
+    "success_title": "✅ Guild Balance Updated",
+    "success_desc": "**{0} 💰** has been added to the guild balance.",
+    "field_prev": "💰 Previous Balance",
+    "field_curr": "💰 New Balance",
+    "prev_value": "{0} 💰",
+    "curr_value": "{0} 💰"
+  },
+
+  "remove_guild_balance": {
+    "name": "remove-guild-balance",
+    "description": "Withdraws money from the guild balance",
+    "option_amount": "amount",
+    "option_amount_desc": "Amount of money to withdraw",
+    "success_title": "✅ Guild Balance Updated",
+    "success_desc": "**{0} 💰** has been withdrawn from the guild balance.",
+    "field_prev": "💰 Previous Balance",
+    "field_curr": "💰 New Balance",
+    "prev_value": "{0} 💰",
+    "curr_value": "{0} 💰",
+    "error_insufficient_title": "❌ Insufficient Balance",
+    "error_insufficient_desc": "Cannot withdraw **{0} 💰** because the current balance is **{1} 💰**."
+  },
+
+  "guild_balance": {
+    "name": "guild-balance",
+    "description": "Shows the current guild balance",
+    "title": "🏛️ Guild Balance",
+    "description": "The current guild balance is:",
+    "field_balance": "💰 Balance",
+    "balance_value": "{0} 💰"
+  },
+
+  "link_seller": {
+    "name": "link-seller",
+    "description": "Links a vendor to the current channel's event",
+    "option_vendor": "vendor",
+    "option_vendor_desc": "User who will be the event vendor",
+    "success_title": "✅ Vendor Linked",
+    "success_desc": "<@{0}> has been linked as the event vendor.",
+    "field_vendor": "🏪 Vendor",
+    "field_event": "💰 Event",
+    "error_not_event": "❌ This channel is not registered as an event channel."
+  },
+
+  "unlink_seller": {
+    "name": "unlink-seller",
+    "description": "Unlinks the vendor from the current channel's event",
+    "success_title": "✅ Vendor Unlinked",
+    "success_desc": "<@{0}> has been unlinked as the event vendor.",
+    "field_event": "💰 Event",
+    "field_status": "🏪 Status",
+    "status_none": "No vendor",
+    "error_not_event": "❌ This channel is not registered as an event channel.",
+    "warn_no_vendor": "⚠️ This event does not have a linked vendor."
+  },
+
+  "add_user_to_event": {
+    "name": "add-user-to-event",
+    "description": "Adds a user to the current channel's event (event channels only).",
+    "option_user": "user",
+    "option_user_desc": "User to add",
+    "success_desc": "✅ <@{0}> has been added to the event.",
+    "error_not_event": "❌ This channel is not registered as an event channel.",
+    "error_invalid_user": "❌ You must specify a valid user.",
+    "warn_already_in": "⚠️ <@{0}> is already signed up for this event."
+  },
+
+  "remove_user_from_event": {
+    "name": "remove-user-from-event",
+    "description": "Removes a user from the current channel's event (event channels only).",
+    "option_user": "user",
+    "option_user_desc": "User to remove",
+    "success_desc": "✅ <@{0}> has been removed from the event.",
+    "error_not_event": "❌ This channel is not registered as an event channel.",
+    "error_invalid_user": "❌ You must specify a valid user.",
+    "warn_not_in": "⚠️ <@{0}> is not signed up for this event."
+  },
+
+  "set_user_participation": {
+    "name": "set-user-participation",
+    "description": "Sets a custom participation percentage for an event user",
+    "option_user": "user",
+    "option_user_desc": "Event user",
+    "option_percentage": "percentage",
+    "option_percentage_desc": "Participation percentage (0-200, default 100)",
+    "success_title": "✅ Participation Percentage Updated",
+    "success_desc": "Participation percentage has been set for <@{0}>",
+    "field_user": "👤 User",
+    "field_percentage": "📊 Participation",
+    "percentage_value": "{0}%",
+    "error_not_participant": "❌ <@{0}> is not a participant in this event.",
+    "error_not_event": "❌ This command can only be used in an active event channel.",
+    "debug_events": "**Active events:** {0}",
+    "debug_channel": "**Debug:** Current channel: {0}",
+    "debug_participants": "**Current participants:**\n{0}"
+  },
+
+  "sorteo": {
+    "name": "sorteo",
+    "description": "Create a new giveaway",
+    "option_prize": "prize",
+    "option_prize_desc": "Prize to give away",
+    "option_winners": "winners",
+    "option_winners_desc": "Number of winners",
+    "option_duration": "duration",
+    "option_duration_desc": "Amount of time",
+    "option_unit": "unit",
+    "option_unit_desc": "Time unit",
+    "option_role": "role",
+    "option_role_desc": "Role that can participate (optional)",
+    "embed_title": "🎉 New Giveaway! 🎉",
+    "embed_desc": "**Prize:** {0}\n\n**Winners:** {1}\n**Ends:** <t:{2}:R> (<t:{2}:F>)\n**Duration:** {3} {4}\n{5}\n**Participants:** {6}\n\nPress the button below to participate!",
+    "role_required": "**Required role:** <@&{0}>",
+    "button_label": "Participate!",
+    "already_participating": "You are already participating in this giveaway.",
+    "no_role": "You don't have the required role to participate in this giveaway.",
+    "ended": "This giveaway has already ended.",
+    "registered": "You have successfully registered for the giveaway!",
+    "finished_title": "🎉 Giveaway Ended 🎉",
+    "finished_no_participants": "There were no participants in this giveaway.",
+    "finished_title_winners": "🎉 Giveaway Ended! 🎉",
+    "finished_desc": "**Prize:** {0}\n\n**Winners:**\n{1}\n\nCongratulations to the winners!",
+    "congratulations": "Congratulations to the winners!\n{0}"
+  },
+
+  "coinflip": {
+    "name": "coinflip",
+    "description": "Flips a coin between two players",
+    "option_cara": "player_heads",
+    "option_cara_desc": "Player who chooses heads",
+    "option_sello": "player_tails",
+    "option_sello_desc": "Player who chooses tails",
+    "embed_title_rolling": "🎲 Coin Flip 🎲",
+    "rolling_desc": "The coin is spinning...",
+    "field_cara": "👤 Heads",
+    "field_sello": "👤 Tails",
+    "embed_title_result": "{0} Result! {0}",
+    "result_cara": "heads",
+    "result_sello": "tails",
+    "result_desc": "**The coin landed on {0}!**\n\n🏆 **{1} wins!** 🏆",
+    "animation_frame": "The coin is spinning... {0}"
+  },
+
+  "mover": {
+    "name": "mover",
+    "description": "Moves all users from one voice channel to another",
+    "option_from": "from",
+    "option_from_desc": "Voice channel to move users from",
+    "option_to": "to",
+    "option_to_desc": "Voice channel to move users to",
+    "error_not_voice": "❌ Both channels must be voice channels.",
+    "error_same_channel": "❌ Source and destination channels must be different.",
+    "error_no_view": "❌ I don't have permission to view the channel **{0}**.",
+    "error_no_move": "❌ I don't have permission to move users to **{0}**.",
+    "no_users": "📭 No users connected in **{0}**.",
+    "moving": "🔄 Moving {0} user(s) from **{1}** to **{2}**...",
+    "result_title": "✅ **Operation complete**",
+    "result_stats": "📊 **Users moved:** {0}/{1}",
+    "result_from": "📍 **From:** {0}",
+    "result_to": "📍 **To:** {0}",
+    "result_failures": "\n\n⚠️ **Could not move {0} user(s):**\n{1}\n\n*Possible causes: insufficient permissions, user disconnected during the process, or channel limits.*",
+    "failure_line": "• {0}",
+    "error_generic": "❌ An error occurred while trying to move users."
+  },
+
+  "set_channel": {
+    "name": "set-channel",
+    "description": "Sets a configuration channel for the server",
+    "option_type": "type",
+    "option_type_desc": "Type of channel to configure",
+    "option_channel": "channel",
+    "option_channel_desc": "Channel to set",
+    "choice_utc": "UTC Clock",
+    "choice_event_info": "Event Info",
+    "choice_event_creation": "Event Creation",
+    "success_utc": "✅ UTC clock channel set to {0}.",
+    "success_event_info": "✅ Event info channel set to {0}.",
+    "success_event_creation": "✅ Event creation channel set to {0}."
+  },
+
+  "add_role": {
+    "name": "add-role",
+    "description": "Adds an allowed role to use the bot",
+    "option_type": "type",
+    "option_type_desc": "Permission type",
+    "option_role": "role",
+    "option_role_desc": "Role to add",
+    "choice_basic": "Basic",
+    "choice_admin": "Admin",
+    "success_basic": "✅ Role <@&{0}> added as a basic role.",
+    "success_admin": "✅ Role <@&{0}> added as an admin role.",
+    "error_already": "⚠️ That role is already in the {0} list."
+  },
+
+  "remove_role": {
+    "name": "remove-role",
+    "description": "Removes an allowed role from the bot",
+    "option_type": "type",
+    "option_type_desc": "Permission type",
+    "option_role": "role",
+    "option_role_desc": "Role to remove",
+    "choice_basic": "Basic",
+    "choice_admin": "Admin",
+    "success_basic": "✅ Role <@&{0}> removed from basic roles.",
+    "success_admin": "✅ Role <@&{0}> removed from admin roles.",
+    "error_not_found": "⚠️ That role is not in the {0} list."
+  },
+
+  "set_lang": {
+    "name": "set-lang",
+    "description": "Changes the bot language for this server",
+    "option_lang": "language",
+    "option_lang_desc": "Language to use",
+    "choice_es": "🇪🇸 Spanish",
+    "choice_en": "🇺🇸 English",
+    "choice_br": "🇧🇷 Portuguese",
+    "success": "✅ Language changed to {0}."
+  },
+
+  "change_channel_name": {
+    "no_channel": "No channel ID configured for guild {0}.",
+    "not_found": "Could not find channel with ID: {0}",
+    "renamed": "Renamed channel to: {0}",
+    "error": "Error updating channel name: {0}"
+  },
+
+  "database": {
+    "initialized": "Database initialized successfully",
+    "init_error": "Error initializing database: {0}"
+  },
+
+  "index": {
+    "cmd_loaded": "✅ Command loaded: {0}",
+    "cmd_missing_props": "⚠️ The command in {0} is missing required 'data' and 'execute' properties",
+    "cmd_load_error": "❌ Error loading command {0}: {1}",
+    "bot_connected": "Bot connected as {0}",
+    "interactions_permanent": "🔄 Interactions configured as PERMANENT",
+    "registering_commands": "Registering slash commands (/)",
+    "commands_registered": "Commands registered successfully.",
+    "channel_not_found": "⚠️ Could not find channel {0} for guild {1}",
+    "info_embed_exists": "✅ Event info embed already exists in the channel",
+    "info_embed_created": "✅ Event info embed created successfully",
+    "info_embed_error": "❌ Error creating info embed: {0}",
+    "register_error": "Error registering commands: {0}",
+    "guild_config_created": "✅ Configuration automatically created for guild: {0} ({1})",
+    "guild_config_deleted": "🗑️ Configuration deleted for guild: {0} ({1})",
+    "not_configured": "⚠️ This server is not configured. An admin must use `/set-channel`, `/add-role` and `/set-lang` to configure the bot.",
+    "not_configured_modal": "⚠️ This server is not configured. An admin must configure the bot first."
+  },
+
+  "commands": {
+    "addmoney": {
+      "name": "add-money",
+      "description": "Adds Silver to a user",
+      "options": {
+        "usuario": { "description": "The user to add silver to" },
+        "cantidad": { "description": "Amount of Silver to add" }
+      }
+    },
+    "removemoney": {
+      "name": "remove-money",
+      "description": "Removes Silver from a user",
+      "options": {
+        "usuario": { "description": "The user to remove Silver from" },
+        "cantidad": { "description": "Amount to remove (omit to zero out)" }
+      }
+    },
+    "bal": {
+      "name": "balance",
+      "description": "Shows a user's Silver balance",
+      "options": {
+        "usuario": { "description": "The user to check" }
+      }
+    },
+    "top-silver": {
+      "name": "top-balance",
+      "description": "Shows the top Silver balances"
+    },
+    "addmoney-rol": {
+      "name": "add-money-role",
+      "description": "Adds Silver to all users with a role",
+      "options": {
+        "rol": { "description": "The role to add balance to" },
+        "cantidad": { "description": "Amount of Silver to add" }
+      }
+    },
+    "removemoney-rol": {
+      "name": "remove-money-role",
+      "description": "Removes Silver from all users with a role",
+      "options": {
+        "rol": { "description": "The role to remove balance from" },
+        "cantidad": { "description": "Amount to remove (omit to zero out)" }
+      }
+    },
+    "add-guild-balance": {
+      "name": "guild-balance-add",
+      "description": "Adds money to the guild balance",
+      "options": {
+        "cantidad": { "description": "Amount of money to add" }
+      }
+    },
+    "remove-guild-balance": {
+      "name": "guild-balance-remove",
+      "description": "Withdraws money from the guild balance",
+      "options": {
+        "cantidad": { "description": "Amount of money to withdraw" }
+      }
+    },
+    "guild-balance": {
+      "name": "guild-balance",
+      "description": "Shows the guild balance"
+    },
+    "link-seller": {
+      "name": "link-vendor",
+      "description": "Links a vendor to the current event",
+      "options": {
+        "vendedor": { "description": "User to link as vendor" }
+      }
+    },
+    "unlink-seller": {
+      "name": "unlink-vendor",
+      "description": "Unlinks the vendor from the current event"
+    },
+    "add-user-to-event": {
+      "name": "add-user-event",
+      "description": "Adds a user to the current event",
+      "options": {
+        "usuario": { "description": "User to add" }
+      }
+    },
+    "remove-user-from-event": {
+      "name": "remove-user-event",
+      "description": "Removes a user from the current event",
+      "options": {
+        "usuario": { "description": "User to remove" }
+      }
+    },
+    "set-user-participation": {
+      "name": "set-participation",
+      "description": "Sets a user's participation percentage",
+      "options": {
+        "usuario": { "description": "Event user" },
+        "porcentaje": { "description": "Participation percentage (0-200, default 100)" }
+      }
+    },
+    "sorteo": {
+      "name": "giveaway",
+      "description": "Create a new giveaway",
+      "options": {
+        "premio": { "description": "Prize to give away" },
+        "ganadores": { "description": "Number of winners" },
+        "duracion": { "description": "Amount of time" },
+        "unidad": {
+          "description": "Time unit",
+          "choices": {
+            "segundos": "Seconds",
+            "minutos": "Minutes",
+            "horas": "Hours",
+            "dias": "Days"
+          }
+        },
+        "rol": { "description": "Required role (optional)" }
+      }
+    },
+    "coinflip": {
+      "name": "coinflip",
+      "description": "Flips a coin between two players",
+      "options": {
+        "jugador_cara": { "description": "Player choosing heads" },
+        "jugador_sello": { "description": "Player choosing tails" }
+      }
+    },
+    "mover": {
+      "name": "move-users",
+      "description": "Moves users from one voice channel to another",
+      "options": {
+        "desde": { "description": "Voice channel to move from" },
+        "hasta": { "description": "Voice channel to move to" }
+      }
+    },
+    "set-channel": {
+      "name": "set-channel",
+      "description": "Sets a configuration channel",
+      "options": {
+        "tipo": {
+          "description": "Type of channel to set",
+          "choices": {
+            "utc": "UTC Clock",
+            "event_info": "Event Info",
+            "event_creation": "Event Creation"
+          }
+        },
+        "canal": { "description": "Channel to set" }
+      }
+    },
+    "add-role": {
+      "name": "add-role",
+      "description": "Adds an allowed role for the bot",
+      "options": {
+        "tipo": {
+          "description": "Permission type",
+          "choices": {
+            "basic": "Basic",
+            "admin": "Admin"
+          }
+        },
+        "rol": { "description": "Role to add" }
+      }
+    },
+    "remove-role": {
+      "name": "remove-role",
+      "description": "Removes an allowed role from the bot",
+      "options": {
+        "tipo": {
+          "description": "Permission type",
+          "choices": {
+            "basic": "Basic",
+            "admin": "Admin"
+          }
+        },
+        "rol": { "description": "Role to remove" }
+      }
+    },
+    "set-lang": {
+      "name": "set-language",
+      "description": "Changes the bot language for this server",
+      "options": {
+        "idioma": {
+          "description": "Language to use",
+          "choices": {
+            "es-ESP": "🇪🇸 Spanish",
+            "en-ENG": "🇺🇸 English",
+            "br-BR": "🇧🇷 Portuguese"
+          }
+        }
+      }
+    }
+  }
+}

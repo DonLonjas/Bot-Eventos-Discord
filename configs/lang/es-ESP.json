@@ -1,0 +1,675 @@
+{
+  "_comment": "Archivo de traducción al español para el Bot de Eventos y Economía",
+
+  "common": {
+    "errors": {
+      "no_permission": "❌ No tienes permisos para usar este comando.",
+      "generic": "Ocurrió un error al procesar tu solicitud.",
+      "interaction_expired": "⚠️ Esta interacción ha expirado, pero puedes seguir usando los botones. Si persiste el problema, usa los comandos directamente.",
+      "generic_db": "Ocurrió un error al procesar el comando. Por favor, inténtalo más tarde.",
+      "db_timeout": "La base de datos está tardando en responder. Por favor, inténtalo de nuevo."
+    },
+    "embeds": {
+      "footer_by": "Solicitado por {0}"
+    },
+    "no_channel": "❌ No se pudo encontrar el canal de eventos.",
+    "no_command": "❌ No se pudo encontrar el comando evento.",
+    "event_created_btn": "✅ Evento creado exitosamente en el canal de eventos.",
+    "event_create_error": "❌ Ocurrió un error al crear el evento. Inténtalo de nuevo.",
+    "expired_use_command": "⚠️ La interacción ha expirado. Usa el comando `/event` para crear un nuevo evento."
+  },
+
+  "system": {
+    "info_embed": {
+      "title": "📅 Sistema de Eventos - Guía de Uso",
+      "description": "**¡Bienvenido al sistema de gestión de eventos!** 🎉\n\nEste sistema te permite crear eventos para organizar participantes y gestionar las ganancias de manera automática.",
+      "field_participation_name": "👥 Participación",
+      "field_participation_value": "✅ **Anotarse:** Confirma tu participación en el evento\n❌ **Cancelar:** Retira tu participación si cambias de opinión\n🔒 **Cerrar:** Solo para creadores con permisos",
+      "field_money_name": "💰 Gestión de Dinero",
+      "field_money_value": "💸 **Definir Cantidad:** Establece la cantidad total\n📊 **Definir %:** Configura porcentajes de distribución\n✅ **Confirmar División:** Distribuye el dinero automáticamente",
+      "field_perms_name": "🔐 Permisos Requeridos",
+      "field_perms_value": "• **Crear/Cerrar Eventos:** Roles específicos requeridos\n• **Gestionar Dinero:** Solo administradores\n• **Participar:** Todos los usuarios pueden participar",
+      "button_label": "Crear Evento",
+      "footer": "Sistema de Eventos"
+    },
+    "unauthorized": {
+      "title": "🚫 Servidor No Autorizado",
+      "description": "Este bot está configurado para funcionar únicamente en un servidor específico.",
+      "field_help_name": "💡 ¿Quieres una herramienta similar?",
+      "field_help_value": "Contacta con **MrLonjas** para obtener tu propia versión personalizada de este bot.",
+      "field_invite_name": "🔗 Únete al Discord",
+      "field_invite_value": "[Click aquí para unirte](https://discord.gg/wZwWNDPMqx)",
+      "footer": "Bot de Eventos by MrLonjas"
+    },
+    "cleanup": {
+      "completed": "🧹 Limpieza completada. Mensajes revisados: {0}, Antiguos encontrados: {1}"
+    }
+  },
+
+  "event": {
+    "command": {
+      "name": "event",
+      "description": "Comando deshabilitado, usar el botón de crear evento en el menú principal."
+    },
+    "create": {
+      "embed_title": "# {0}",
+      "field_creator_name": "👤 Creador:",
+      "field_creator_value": "<@{0}>",
+      "field_participants_name": "✅ Participantes",
+      "field_participants_empty": "Ninguno aún",
+      "footer": "Confirma tu asistencia usando los botones"
+    },
+    "buttons": {
+      "join": "Anotarse",
+      "leave": "Cancelar Participación",
+      "close": "Cerrar Evento",
+      "set_money": "Definir Dinero",
+      "set_percentages": "Definir %",
+      "confirm_split": "Confirmar División"
+    },
+    "modals": {
+      "create_title": "Crear Nuevo Evento",
+      "create_label": "Nombre del evento",
+      "create_placeholder": "Asigna un nombre al evento que quieres crear...",
+      "money_title": "Definir Cantidad de Dinero",
+      "money_label": "Cantidad de dinero",
+      "money_placeholder": "Ejemplo: 1000000",
+      "percentages_title": "Definir Porcentajes",
+      "vendor_label": "Porcentaje para el vendedor (%)",
+      "vendor_placeholder": "Ejemplo: 10 (deja vacío para 0%)",
+      "guild_label": "Porcentaje para la Guild (%)",
+      "guild_placeholder": "Ejemplo: 5 (deja vacío para 0%)"
+    },
+    "responses": {
+      "joined": "✅ Te has anotado al evento exitosamente.",
+      "already_joined": "Ya estás anotado en este evento.",
+      "left": "❌ Has cancelado tu participación en el evento.",
+      "not_joined": "No estás anotado en este evento.",
+      "close_started": "🔒 Cerrando evento...",
+      "closed": "✅ Evento cerrado exitosamente. Canal creado: {0}",
+      "modal_invalid": "Este evento ya no está activo.",
+      "modal_closed": "✅ Evento cerrado exitosamente. Canal creado: {0}",
+      "modal_error": "Ocurrió un error al procesar el nombre del evento."
+    },
+    "split": {
+      "embed_title": "# 💰 Split - {0}",
+      "field_total_name": "💸 Cantidad Total",
+      "total_not_defined": "No definida",
+      "field_members_name": "👥 Miembros",
+      "members_none": "Ninguno",
+      "field_vendor_name": "🏪 Vendedor",
+      "vendor_not_linked": "No vinculado",
+      "field_vendor_pct_name": "📊 % Vendedor",
+      "field_guild_pct_name": "🏛️ % Guild",
+      "money_set": "✅ Cantidad de dinero establecida: {0} 💰",
+      "pct_set": "✅ Porcentajes establecidos:\n🏪 Vendedor: {0}%\n🏛️ Guild: {1}%\n👥 Miembros: {2}%",
+      "vendor_amount": "{0} 💰 ({1}%)",
+      "guild_amount": "{0} 💰 ({1}%)",
+      "guild_amount_residue": "{0} 💰 ({1}% + {2} residuo)",
+      "result_title": "✅ Split - {0}",
+      "result_desc": "**Dinero Total:** {0} 💰",
+      "field_vendor_result_name": "🏪 Vendedor",
+      "field_guild_result_name": "🏛️ Guild",
+      "field_added_name": "💰 Agregado a:",
+      "member_result_line": "<@{0}> → {1} 💰 - {2}%",
+      "summary_title": "📊 Resumen de la División",
+      "summary_success": "🎉 **¡División completada exitosamente!**\n\n👥 **Participantes:** {0}\n📊 **Total distribuido:** {1} 💰\n{2}{3}",
+      "summary_errors": "⚠️ **División completada con algunos errores**\n\n✅ Exitosos: {0}/{1}\n❌ Errores: {2}/{3}\n\nPor favor, revisa los errores y contacta al administrador si es necesario.",
+      "vendor_summary": "🏪 **Vendedor:** {0} 💰 ({1}%)\n",
+      "guild_summary_plain": "🏛️ **Guild:** {0} 💰 ({1}%)\n",
+      "guild_summary_residue": "🏛️ **Guild:** {0} 💰 ({1}% + {2} residuo)\n",
+      "error_title": "❌ Error en la División",
+      "error_desc": "Ocurrió un error al procesar la división de ganancias."
+    },
+    "errors": {
+      "not_found": "❌ No se pudo encontrar el evento. Puede que haya sido eliminado.",
+      "no_data": "Los datos de este evento no están disponibles.",
+      "no_participants": "No hay participantes en el evento para cerrar.",
+      "only_creator": "Solo el creador del evento puede cerrarlo.",
+      "no_money_defined": "Debes definir la cantidad de dinero antes de confirmar la división.",
+      "invalid_money": "Por favor ingresa una cantidad válida de dinero.",
+      "invalid_percentages": "Los porcentajes deben ser números válidos mayores o iguales a 0.",
+      "pct_sum_exceed": "La suma de porcentajes no puede exceder 100%. Actual: Vendedor {0}% + Guild {1}% = {2}%",
+      "recover_failed": "No se pueden recuperar los datos del evento.",
+      "split_error": "Ocurrió un error al procesar la división de ganancias.",
+      "event_active_not_found": "Este evento ya no está activo."
+    },
+    "logs": {
+      "split_processed": "📋 Evento \"{0}\" procesado: {1}"
+    }
+  },
+
+  "addmoney": {
+    "name": "addmoney",
+    "description": "Agrega Silver a un usuario",
+    "option_user": "usuario",
+    "option_user_desc": "El usuario al que agregar plata",
+    "option_amount": "cantidad",
+    "option_amount_desc": "Cantidad de Silver a agregar",
+    "success_title": "💰 Plata Agregada",
+    "success_desc": "Se agregaron {0} de Silver a {1}",
+    "field_balance": "Balance Actual",
+    "balance_value": "{0} de Silver"
+  },
+
+  "removemoney": {
+    "name": "removemoney",
+    "description": "Remueve una cantidad específica de Silver de un usuario",
+    "option_user": "usuario",
+    "option_user_desc": "El usuario al que remover la Silver",
+    "option_amount": "cantidad",
+    "option_amount_desc": "La cantidad de Silver a remover (omitir para dejar el balance en 0)",
+    "success_title": "💰 Silver Removido",
+    "success_desc_amount": "Se ha removido {0} de Silver de {1}",
+    "success_desc_zero": "Se ha establecido el balance de {0} a 0 Silver",
+    "field_prev": "Balance Anterior",
+    "field_prev_value": "{0} de Silver",
+    "field_curr": "Balance Actual",
+    "field_curr_value": "{0} de Silver",
+    "error_insufficient": "No se puede remover más Silver de la que tiene el usuario. Balance actual: {0}."
+  },
+
+  "bal": {
+    "name": "bal",
+    "description": "Muestra la Silver de un usuario",
+    "option_user": "usuario",
+    "option_user_desc": "El usuario del que ver la Silver",
+    "title": "💰 Balance de Usuario",
+    "description": "Balance de {0}",
+    "field_balance": "Balance Actual",
+    "balance_value": "{0} Silver"
+  },
+
+  "top_silver": {
+    "name": "top-silver",
+    "description": "Muestra el total de Silver pendiente por pagar",
+    "title": "💰 Balances Actuales",
+    "no_data": "No hay balances registrados",
+    "field_total": "Total Pendiente",
+    "total_value": "{0} de Silver",
+    "field_users": "Usuarios con Balance",
+    "line": "{0}. {1}: {2} de Silver",
+    "unknown_user": "Usuario Desconocido"
+  },
+
+  "addmoney_rol": {
+    "name": "addmoney-rol",
+    "description": "Agrega Silver a todos los usuarios con un rol específico",
+    "option_role": "rol",
+    "option_role_desc": "El rol al que se le agregará el balance",
+    "option_amount": "cantidad",
+    "option_amount_desc": "La cantidad de Silver que se agregará",
+    "no_members_title": "🚫 Sin Miembros",
+    "no_members_desc": "No hay miembros con el rol {0}.",
+    "success_title": "💸 Balance Actualizado",
+    "success_desc": "Se ha agregado {0} de Silver a los siguientes miembros:",
+    "field_members": "Miembros"
+  },
+
+  "removemoney_rol": {
+    "name": "removemoney-rol",
+    "description": "Remueve Silver de todos los usuarios con un rol específico",
+    "option_role": "rol",
+    "option_role_desc": "El rol al que se le removerá el balance",
+    "option_amount": "cantidad",
+    "option_amount_desc": "La cantidad de Silver que se removerá (omitir para establecer balance en 0)",
+    "no_members_title": "🚫 Sin Miembros",
+    "no_members_desc": "No hay miembros con el rol {0}.",
+    "zero_title": "💰 Balance Reiniciado",
+    "zero_desc": "Se ha establecido el balance a 0 de Silver para los miembros con el rol {0}:",
+    "amount_title": "💸 Balance Actualizado",
+    "amount_desc": "Se ha removido {0} de Silver de los miembros con el rol {1}:",
+    "field_updated": "✅ Miembros Actualizados ({0})",
+    "field_errors": "❌ Miembros con Errores ({0})",
+    "no_result": "No se pudo actualizar ningún miembro.",
+    "insufficient": "{0} (Balance insuficiente: {1})",
+    "db_error": "{0} (Error de base de datos)",
+    "line_zero": "{0}: {1} → 0",
+    "line_amount": "{0}: {1} → {2}",
+    "and_more": "... y {0} más"
+  },
+
+  "add_guild_balance": {
+    "name": "add-guild-balance",
+    "description": "Agrega dinero al balance de la guild",
+    "option_amount": "cantidad",
+    "option_amount_desc": "Cantidad de dinero a agregar",
+    "success_title": "✅ Balance de Guild Actualizado",
+    "success_desc": "Se agregaron **{0} 💰** al balance de la guild.",
+    "field_prev": "💰 Balance Anterior",
+    "field_curr": "💰 Balance Nuevo",
+    "prev_value": "{0} 💰",
+    "curr_value": "{0} 💰"
+  },
+
+  "remove_guild_balance": {
+    "name": "remove-guild-balance",
+    "description": "Retira dinero del balance de la guild",
+    "option_amount": "cantidad",
+    "option_amount_desc": "Cantidad de dinero a retirar",
+    "success_title": "✅ Balance de Guild Actualizado",
+    "success_desc": "Se retiraron **{0} 💰** del balance de la guild.",
+    "field_prev": "💰 Balance Anterior",
+    "field_curr": "💰 Balance Nuevo",
+    "prev_value": "{0} 💰",
+    "curr_value": "{0} 💰",
+    "error_insufficient_title": "❌ Balance Insuficiente",
+    "error_insufficient_desc": "No se puede retirar **{0} 💰** porque el balance actual es de **{1} 💰**."
+  },
+
+  "guild_balance": {
+    "name": "guild-balance",
+    "description": "Muestra el balance actual de la guild",
+    "title": "🏛️ Balance de la Guild",
+    "description": "El balance actual de la guild es:",
+    "field_balance": "💰 Balance",
+    "balance_value": "{0} 💰"
+  },
+
+  "link_seller": {
+    "name": "link-seller",
+    "description": "Vincula un vendedor al evento del canal actual",
+    "option_vendor": "vendedor",
+    "option_vendor_desc": "Usuario que será el vendedor del evento",
+    "success_title": "✅ Vendedor Vinculado",
+    "success_desc": "Se ha vinculado a <@{0}> como vendedor del evento.",
+    "field_vendor": "🏪 Vendedor",
+    "field_event": "💰 Evento",
+    "error_not_event": "❌ Este canal no está registrado como canal de evento."
+  },
+
+  "unlink_seller": {
+    "name": "unlink-seller",
+    "description": "Desvincula el vendedor del evento del canal actual",
+    "success_title": "✅ Vendedor Desvinculado",
+    "success_desc": "Se ha desvinculado a <@{0}> como vendedor del evento.",
+    "field_event": "💰 Evento",
+    "field_status": "🏪 Estado",
+    "status_none": "Sin vendedor",
+    "error_not_event": "❌ Este canal no está registrado como canal de evento.",
+    "warn_no_vendor": "⚠️ Este evento no tiene un vendedor vinculado."
+  },
+
+  "add_user_to_event": {
+    "name": "add-user-to-event",
+    "description": "Agrega a un usuario al evento del canal (solo canales de evento).",
+    "option_user": "usuario",
+    "option_user_desc": "Usuario a agregar",
+    "success_desc": "✅ <@{0}> ha sido agregado al evento.",
+    "error_not_event": "❌ Este canal no está registrado como canal de evento.",
+    "error_invalid_user": "❌ Debes especificar un usuario válido.",
+    "warn_already_in": "⚠️ <@{0}> ya está anotado en este evento."
+  },
+
+  "remove_user_from_event": {
+    "name": "remove-user-from-event",
+    "description": "Remueve a un usuario del evento del canal (solo canales de evento).",
+    "option_user": "usuario",
+    "option_user_desc": "Usuario a remover",
+    "success_desc": "✅ <@{0}> ha sido removido del evento.",
+    "error_not_event": "❌ Este canal no está registrado como canal de evento.",
+    "error_invalid_user": "❌ Debes especificar un usuario válido.",
+    "warn_not_in": "⚠️ <@{0}> no está anotado en este evento."
+  },
+
+  "set_user_participation": {
+    "name": "set-user-participation",
+    "description": "Establece el porcentaje de participación personalizado para un usuario del evento",
+    "option_user": "usuario",
+    "option_user_desc": "Usuario del evento",
+    "option_percentage": "porcentaje",
+    "option_percentage_desc": "Porcentaje de participación (0-200, default 100)",
+    "success_title": "✅ Porcentaje de Participación Actualizado",
+    "success_desc": "Se ha establecido el porcentaje de participación para <@{0}>",
+    "field_user": "👤 Usuario",
+    "field_percentage": "📊 Participación",
+    "percentage_value": "{0}%",
+    "error_not_participant": "❌ <@{0}> no es participante de este evento.",
+    "error_not_event": "❌ Este comando solo puede usarse en un canal de evento activo.",
+    "debug_events": "**Eventos activos:** {0}",
+    "debug_channel": "**Debug:** Canal actual: {0}",
+    "debug_participants": "**Participantes actuales:**\n{0}"
+  },
+
+  "sorteo": {
+    "name": "sorteo",
+    "description": "Crear un nuevo sorteo",
+    "option_prize": "premio",
+    "option_prize_desc": "Premio a sortear",
+    "option_winners": "ganadores",
+    "option_winners_desc": "Cantidad de ganadores",
+    "option_duration": "duracion",
+    "option_duration_desc": "Cantidad de tiempo",
+    "option_unit": "unidad",
+    "option_unit_desc": "Unidad de tiempo",
+    "option_role": "rol",
+    "option_role_desc": "Rol que puede participar (opcional)",
+    "embed_title": "🎉 ¡Nuevo Sorteo! 🎉",
+    "embed_desc": "**Premio:** {0}\n\n**Ganadores:** {1}\n**Finaliza:** <t:{2}:R> (<t:{2}:F>)\n**Duración:** {3} {4}\n{5}\n**Participantes:** {6}\n\n¡Presiona el botón debajo para participar!",
+    "role_required": "**Rol requerido:** <@&{0}>",
+    "button_label": "¡Participar!",
+    "already_participating": "Ya estás participando en este sorteo.",
+    "no_role": "No tienes el rol requerido para participar en este sorteo.",
+    "ended": "Este sorteo ya ha terminado.",
+    "registered": "¡Te has registrado exitosamente en el sorteo!",
+    "finished_title": "🎉 Sorteo Finalizado 🎉",
+    "finished_no_participants": "No hubo participantes en este sorteo.",
+    "finished_title_winners": "🎉 ¡Sorteo Finalizado! 🎉",
+    "finished_desc": "**Premio:** {0}\n\n**Ganadores:**\n{1}\n\n¡Felicitaciones a los ganadores!",
+    "congratulations": "¡Felicitaciones a los ganadores!\n{0}"
+  },
+
+  "coinflip": {
+    "name": "coinflip",
+    "description": "Lanza una moneda entre dos jugadores",
+    "option_cara": "jugador_cara",
+    "option_cara_desc": "Jugador que elige cara",
+    "option_sello": "jugador_sello",
+    "option_sello_desc": "Jugador que elige sello",
+    "embed_title_rolling": "🎲 Lanzamiento de Moneda 🎲",
+    "rolling_desc": "La moneda está girando...",
+    "field_cara": "👤 Cara",
+    "field_sello": "👤 Sello",
+    "embed_title_result": "{0} ¡Resultado del Lanzamiento! {0}",
+    "result_cara": "cara",
+    "result_sello": "sello",
+    "result_desc": "**¡La moneda cayó {0}!**\n\n🏆 **¡{1} ha ganado!** 🏆",
+    "animation_frame": "La moneda está girando... {0}"
+  },
+
+  "mover": {
+    "name": "mover",
+    "description": "Mueve todos los usuarios de un canal de voz a otro",
+    "option_from": "desde",
+    "option_from_desc": "Canal de voz desde donde mover los usuarios",
+    "option_to": "hasta",
+    "option_to_desc": "Canal de voz hacia donde mover los usuarios",
+    "error_not_voice": "❌ Ambos canales deben ser canales de voz.",
+    "error_same_channel": "❌ Los canales de origen y destino deben ser diferentes.",
+    "error_no_view": "❌ No tengo permisos para ver el canal **{0}**.",
+    "error_no_move": "❌ No tengo permisos para mover usuarios al canal **{0}**.",
+    "no_users": "📭 No hay usuarios conectados en el canal **{0}**.",
+    "moving": "🔄 Moviendo {0} usuario(s) de **{1}** a **{2}**...",
+    "result_title": "✅ **Operación completada**",
+    "result_stats": "📊 **Usuarios movidos:** {0}/{1}",
+    "result_from": "📍 **Desde:** {0}",
+    "result_to": "📍 **Hacia:** {0}",
+    "result_failures": "\n\n⚠️ **No se pudieron mover {0} usuario(s):**\n{1}\n\n*Posibles causas: permisos insuficientes, usuario desconectado durante el proceso, o límites del canal.*",
+    "failure_line": "• {0}",
+    "error_generic": "❌ Ocurrió un error al intentar mover los usuarios."
+  },
+
+  "set_channel": {
+    "name": "set-channel",
+    "description": "Establece un canal de configuración del servidor",
+    "option_type": "tipo",
+    "option_type_desc": "Tipo de canal a configurar",
+    "option_channel": "canal",
+    "option_channel_desc": "Canal a establecer",
+    "choice_utc": "Reloj UTC",
+    "choice_event_info": "Información de Eventos",
+    "choice_event_creation": "Creación de Eventos",
+    "success_utc": "✅ Canal de reloj UTC establecido a {0}.",
+    "success_event_info": "✅ Canal de información de eventos establecido a {0}.",
+    "success_event_creation": "✅ Canal de creación de eventos establecido a {0}."
+  },
+
+  "add_role": {
+    "name": "add-role",
+    "description": "Agrega un rol permitido para usar el bot",
+    "option_type": "tipo",
+    "option_type_desc": "Tipo de permiso",
+    "option_role": "rol",
+    "option_role_desc": "Rol a agregar",
+    "choice_basic": "Básico",
+    "choice_admin": "Administrador",
+    "success_basic": "✅ Rol <@&{0}> agregado como rol básico.",
+    "success_admin": "✅ Rol <@&{0}> agregado como rol administrador.",
+    "error_already": "⚠️ Ese rol ya está en la lista de {0}."
+  },
+
+  "remove_role": {
+    "name": "remove-role",
+    "description": "Quita un rol permitido del bot",
+    "option_type": "tipo",
+    "option_type_desc": "Tipo de permiso",
+    "option_role": "rol",
+    "option_role_desc": "Rol a quitar",
+    "choice_basic": "Básico",
+    "choice_admin": "Administrador",
+    "success_basic": "✅ Rol <@&{0}> quitado de roles básicos.",
+    "success_admin": "✅ Rol <@&{0}> quitado de roles administradores.",
+    "error_not_found": "⚠️ Ese rol no está en la lista de {0}."
+  },
+
+  "set_lang": {
+    "name": "set-lang",
+    "description": "Cambia el idioma del bot en este servidor",
+    "option_lang": "idioma",
+    "option_lang_desc": "Idioma a utilizar",
+    "choice_es": "🇪🇸 Español",
+    "choice_en": "🇺🇸 English",
+    "choice_br": "🇧🇷 Português",
+    "success": "✅ Idioma cambiado a {0}."
+  },
+
+  "change_channel_name": {
+    "no_channel": "No se ha configurado ningún ID de canal para la guild {0}.",
+    "not_found": "No se encontró el canal con ID: {0}",
+    "renamed": "Renombrado el canal a: {0}",
+    "error": "Error al actualizar el nombre del canal: {0}"
+  },
+
+  "database": {
+    "initialized": "Base de datos inicializada correctamente",
+    "init_error": "Error al inicializar la base de datos: {0}"
+  },
+
+  "index": {
+    "cmd_loaded": "✅ Comando cargado: {0}",
+    "cmd_missing_props": "⚠️ El comando en {0} no tiene las propiedades requeridas 'data' y 'execute'",
+    "cmd_load_error": "❌ Error al cargar el comando {0}: {1}",
+    "bot_connected": "Bot conectado como {0}",
+    "interactions_permanent": "🔄 Interacciones configuradas como PERMANENTES",
+    "registering_commands": "Registrando comandos de barra (/)",
+    "commands_registered": "Comandos registrados exitosamente.",
+    "channel_not_found": "⚠️ No se pudo encontrar el canal {0} para la guild {1}",
+    "info_embed_exists": "✅ El embed de información de eventos ya existe en el canal",
+    "info_embed_created": "✅ Embed informativo de eventos creado exitosamente",
+    "info_embed_error": "❌ Error creando embed informativo: {0}",
+    "register_error": "Error registrando comandos: {0}",
+    "guild_config_created": "✅ Configuración creada automáticamente para guild: {0} ({1})",
+    "guild_config_deleted": "🗑️ Configuración eliminada para guild: {0} ({1})",
+    "not_configured": "⚠️ Este servidor no está configurado. Un administrador debe usar `/set-channel`, `/add-role` y `/set-lang` para configurar el bot.",
+    "not_configured_modal": "⚠️ Este servidor no está configurado. Un administrador debe configurar el bot primero."
+  },
+
+  "commands": {
+    "addmoney": {
+      "name": "agregar-dinero",
+      "description": "Agrega Silver a un usuario",
+      "options": {
+        "usuario": { "description": "El usuario al que agregar plata" },
+        "cantidad": { "description": "Cantidad de Silver a agregar" }
+      }
+    },
+    "removemoney": {
+      "name": "quitar-dinero",
+      "description": "Remueve una cantidad específica de Silver de un usuario",
+      "options": {
+        "usuario": { "description": "El usuario al que remover la Silver" },
+        "cantidad": { "description": "La cantidad de Silver a remover (omitir para dejar el balance en 0)" }
+      }
+    },
+    "bal": {
+      "name": "saldo",
+      "description": "Muestra la Silver de un usuario",
+      "options": {
+        "usuario": { "description": "El usuario del que ver la Silver" }
+      }
+    },
+    "top-silver": {
+      "name": "top-plata",
+      "description": "Muestra el ranking de los usuarios más ricos"
+    },
+    "addmoney-rol": {
+      "name": "agregar-dinero-rol",
+      "description": "Agrega Silver a todos los usuarios con un rol",
+      "options": {
+        "rol": { "description": "El rol al que se le agregará el balance" },
+        "cantidad": { "description": "Cantidad de Silver a agregar" }
+      }
+    },
+    "removemoney-rol": {
+      "name": "quitar-dinero-rol",
+      "description": "Quita Silver a todos los usuarios con un rol",
+      "options": {
+        "rol": { "description": "El rol al que se le quitará el balance" },
+        "cantidad": { "description": "Cantidad de Silver a quitar (omitir para dejar en 0)" }
+      }
+    },
+    "add-guild-balance": {
+      "name": "agregar-balance-guild",
+      "description": "Agrega dinero al balance de la guild",
+      "options": {
+        "cantidad": { "description": "Cantidad de dinero a agregar" }
+      }
+    },
+    "remove-guild-balance": {
+      "name": "quitar-balance-guild",
+      "description": "Retira dinero del balance de la guild",
+      "options": {
+        "cantidad": { "description": "Cantidad de dinero a retirar" }
+      }
+    },
+    "guild-balance": {
+      "name": "balance-guild",
+      "description": "Muestra el balance actual de la guild"
+    },
+    "link-seller": {
+      "name": "vincular-vendedor",
+      "description": "Vincula un vendedor al evento del canal actual",
+      "options": {
+        "vendedor": { "description": "Usuario que será el vendedor del evento" }
+      }
+    },
+    "unlink-seller": {
+      "name": "desvincular-vendedor",
+      "description": "Desvincula el vendedor del evento del canal actual"
+    },
+    "add-user-to-event": {
+      "name": "agregar-usuario-evento",
+      "description": "Agrega un usuario al evento del canal actual",
+      "options": {
+        "usuario": { "description": "Usuario a agregar" }
+      }
+    },
+    "remove-user-from-event": {
+      "name": "quitar-usuario-evento",
+      "description": "Quita un usuario del evento del canal actual",
+      "options": {
+        "usuario": { "description": "Usuario a quitar" }
+      }
+    },
+    "set-user-participation": {
+      "name": "participacion-usuario",
+      "description": "Cambia el porcentaje de participación de un usuario",
+      "options": {
+        "usuario": { "description": "Usuario del evento" },
+        "porcentaje": { "description": "Porcentaje de participación (0-200, default 100)" }
+      }
+    },
+    "sorteo": {
+      "name": "sorteo",
+      "description": "Crea un nuevo sorteo",
+      "options": {
+        "premio": { "description": "Premio a sortear" },
+        "ganadores": { "description": "Cantidad de ganadores" },
+        "duracion": { "description": "Cantidad de tiempo" },
+        "unidad": {
+          "description": "Unidad de tiempo",
+          "choices": {
+            "segundos": "Segundos",
+            "minutos": "Minutos",
+            "horas": "Horas",
+            "dias": "Días"
+          }
+        },
+        "rol": { "description": "Rol que puede participar (opcional)" }
+      }
+    },
+    "coinflip": {
+      "name": "cara-o-cruz",
+      "description": "Lanza una moneda entre dos jugadores",
+      "options": {
+        "jugador_cara": { "description": "Jugador que elige cara" },
+        "jugador_sello": { "description": "Jugador que elige sello" }
+      }
+    },
+    "mover": {
+      "name": "mover",
+      "description": "Mueve usuarios de un canal de voz a otro",
+      "options": {
+        "desde": { "description": "Canal de voz de origen" },
+        "hasta": { "description": "Canal de voz de destino" }
+      }
+    },
+    "set-channel": {
+      "name": "configurar-canal",
+      "description": "Configura un canal del servidor",
+      "options": {
+        "tipo": {
+          "description": "Tipo de canal a configurar",
+          "choices": {
+            "utc": "Reloj UTC",
+            "event_info": "Información de Eventos",
+            "event_creation": "Creación de Eventos"
+          }
+        },
+        "canal": { "description": "Canal a establecer" }
+      }
+    },
+    "add-role": {
+      "name": "agregar-rol",
+      "description": "Agrega un rol permitido para usar el bot",
+      "options": {
+        "tipo": {
+          "description": "Tipo de permiso",
+          "choices": {
+            "basic": "Básico",
+            "admin": "Administrador"
+          }
+        },
+        "rol": { "description": "Rol a agregar" }
+      }
+    },
+    "remove-role": {
+      "name": "quitar-rol",
+      "description": "Quita un rol permitido del bot",
+      "options": {
+        "tipo": {
+          "description": "Tipo de permiso",
+          "choices": {
+            "basic": "Básico",
+            "admin": "Administrador"
+          }
+        },
+        "rol": { "description": "Rol a quitar" }
+      }
+    },
+    "set-lang": {
+      "name": "configurar-idioma",
+      "description": "Cambia el idioma del bot en este servidor",
+      "options": {
+        "idioma": {
+          "description": "Idioma a utilizar",
+          "choices": {
+            "es-ESP": "🇪🇸 Español",
+            "en-ENG": "🇺🇸 English",
+            "br-BR": "🇧🇷 Português"
+          }
+        }
+      }
+    }
+  }
+}
