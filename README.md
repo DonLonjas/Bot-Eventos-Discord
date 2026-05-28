@@ -71,7 +71,11 @@ El bot crea automáticamente una tabla por servidor (`balances_{guildId}`). Solo
 
 ```json
 {
-    "token": "TU_BOT_TOKEN"
+    "token": "TU_BOT_TOKEN",
+    "dbHost": "localhost",
+    "dbUser": "tu_usuario",
+    "dbPassword": "tu_contraseña",
+    "dbName": "nombre_base_datos"
 }
 ```
 
